@@ -43,8 +43,15 @@ func (s pkgSet) add(pkg *packages.Package) {
 	s[pkg.ID] = pkg
 
 	for k := range pkg.Imports {
-		if _, ok := s[k]; !ok {
-			s.add(pkg.Imports[k])
+		// 按包 ID 去重,与集合的存储键一致。Imports 的键是源码里的导入路径:
+		// 标准库 vendor 的包(ID 带 vendor/ 前缀)与模块里的同名包导入路径相同,
+		// 用导入路径去重会按 map 遍历顺序随机漏掉其中一个。
+		dep := pkg.Imports[k]
+		if dep == nil {
+			continue
+		}
+		if _, ok := s[dep.ID]; !ok {
+			s.add(dep)
 		}
 	}
 }
