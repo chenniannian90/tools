@@ -15,6 +15,7 @@ require (
 	github.com/go-courier/validator v1.5.4
 	github.com/onsi/gomega v1.16.0
 	github.com/spf13/cobra v1.7.0
+	golang.org/x/tools v0.1.12
 )
 
 require (
@@ -37,7 +38,6 @@ require (
 	golang.org/x/net v0.0.0-20220722155237-a158d28d115b // indirect
 	golang.org/x/sys v0.6.0 // indirect
 	golang.org/x/text v0.4.0 // indirect
-	golang.org/x/tools v0.1.12 // indirect
 	gopkg.in/check.v1 v1.0.0-20180628173108-788fd7840127 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
