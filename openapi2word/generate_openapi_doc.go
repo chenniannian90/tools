@@ -3,14 +3,15 @@ package openapi2word
 import (
 	"encoding/json"
 	"fmt"
-	fatihcolor "github.com/fatih/color"
-	"github.com/go-courier/oas"
-	"github.com/unidoc/unioffice/document"
 	"io/ioutil"
 	"log"
 	"net/http"
 	"net/url"
 	"path"
+
+	fatihcolor "github.com/fatih/color"
+	"github.com/go-courier/oas"
+	"github.com/unidoc/unioffice/document"
 )
 
 type GenerateOpenAPIDoc struct {
@@ -34,7 +35,6 @@ func NewGenerateOpenAPIDoc(serviceName string, u *url.URL, headingLevel int) *Ge
 func (g *GenerateOpenAPIDoc) Load() {
 	if g.URL == nil {
 		panic(fmt.Errorf("missing spec-url or file"))
-		return
 	}
 
 	if g.URL.Scheme == "file" {

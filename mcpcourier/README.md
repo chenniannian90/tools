@@ -175,7 +175,7 @@ func (t *Task) Run(ctx context.Context)
 
 ## 完整示例
 
-查看 [examples/auth_example.go](examples/auth_example.go) 获取更多示例：
+查看 [examples/auth_example](examples/auth_example/main.go) 获取更多示例：
 - 简单的 API Key 列表验证
 - 从环境变量读取
 - 自定义验证器（数据库验证）

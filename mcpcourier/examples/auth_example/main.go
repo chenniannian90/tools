@@ -12,7 +12,7 @@ import (
 )
 
 func main() {
-	fmt.Println("=== mcpcourier API Key 认证示例 ===\n")
+	fmt.Print("=== mcpcourier API Key 认证示例 ===\n\n")
 
 	// 示例 1: 简单列表验证
 	simpleListExample()
@@ -52,6 +52,7 @@ func simpleListExample() {
 
 	go func() {
 		task := mcpcourier.NewTask(
+			mcpcourier.WithServer(newHTTPServer(3001)),
 			mcpcourier.WithTool(&confmcp.Tool{
 				Name:        "echo",
 				Description: "回显消息",
@@ -70,13 +71,11 @@ func simpleListExample() {
 			mcpcourier.WithAPIKeyValidator(validator),
 		)
 
-		task.server.Protocol = "http"
-		task.server.Port = 3001
 		task.Run(context.Background())
 	}()
 
 	time.Sleep(100 * time.Millisecond)
-	fmt.Println("   ✓ 服务器已启动\n")
+	fmt.Print("   ✓ 服务器已启动\n\n")
 }
 
 // 示例 2: 从环境变量读取
@@ -95,6 +94,7 @@ func envVarExample() {
 
 	go func() {
 		task := mcpcourier.NewTask(
+			mcpcourier.WithServer(newHTTPServer(3002)),
 			mcpcourier.WithTool(&confmcp.Tool{
 				Name:        "ping",
 				Description: "Ping 服务",
@@ -108,13 +108,11 @@ func envVarExample() {
 			mcpcourier.WithAPIKeyValidator(validator),
 		)
 
-		task.server.Protocol = "http"
-		task.server.Port = 3002
 		task.Run(context.Background())
 	}()
 
 	time.Sleep(100 * time.Millisecond)
-	fmt.Println("   ✓ 服务器已启动\n")
+	fmt.Print("   ✓ 服务器已启动\n\n")
 }
 
 // 示例 3: 数据库验证
@@ -137,6 +135,7 @@ func databaseValidatorExample() {
 
 	go func() {
 		task := mcpcourier.NewTask(
+			mcpcourier.WithServer(newHTTPServer(3003)),
 			mcpcourier.WithTool(&confmcp.Tool{
 				Name:        "get_user",
 				Description: "获取用户信息",
@@ -153,13 +152,11 @@ func databaseValidatorExample() {
 			mcpcourier.WithAPIKeyValidator(dbValidator),
 		)
 
-		task.server.Protocol = "http"
-		task.server.Port = 3003
 		task.Run(context.Background())
 	}()
 
 	time.Sleep(100 * time.Millisecond)
-	fmt.Println("   ✓ 服务器已启动\n")
+	fmt.Print("   ✓ 服务器已启动\n\n")
 }
 
 // 示例 4: 自定义中间件
@@ -178,6 +175,7 @@ func middlewareExample() {
 
 	go func() {
 		task := mcpcourier.NewTask(
+			mcpcourier.WithServer(newHTTPServer(3004)),
 			mcpcourier.WithTool(&confmcp.Tool{
 				Name:        "time",
 				Description: "获取当前时间",
@@ -193,13 +191,11 @@ func middlewareExample() {
 			mcpcourier.WithMiddleware(loggingMiddleware),
 		)
 
-		task.server.Protocol = "http"
-		task.server.Port = 3004
 		task.Run(context.Background())
 	}()
 
 	time.Sleep(100 * time.Millisecond)
-	fmt.Println("   ✓ 服务器已启动\n")
+	fmt.Print("   ✓ 服务器已启动\n\n")
 }
 
 // 示例 5: 组合使用（API Key + 自定义中间件）
@@ -233,6 +229,7 @@ func combinedExample() {
 
 	go func() {
 		task := mcpcourier.NewTask(
+			mcpcourier.WithServer(newHTTPServer(3005)),
 			mcpcourier.WithTool(&confmcp.Tool{
 				Name:        "status",
 				Description: "获取状态",
@@ -251,11 +248,17 @@ func combinedExample() {
 			mcpcourier.WithMiddleware(requestIDMiddleware),
 		)
 
-		task.server.Protocol = "http"
-		task.server.Port = 3005
 		task.Run(context.Background())
 	}()
 
 	time.Sleep(100 * time.Millisecond)
-	fmt.Println("   ✓ 服务器已启动\n")
+	fmt.Print("   ✓ 服务器已启动\n\n")
+}
+
+// newHTTPServer 通过 WithServer 传入配置好协议与端口的 server(Task 不对外暴露 server 字段)
+func newHTTPServer(port int) *confmcp.Server {
+	s := confmcp.NewServer()
+	s.Protocol = "http"
+	s.Port = port
+	return s
 }
