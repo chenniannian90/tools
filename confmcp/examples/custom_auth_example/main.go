@@ -207,7 +207,7 @@ func (v *RateLimitValidator) Validate(apiKey string) (bool, error) {
 }
 
 func main() {
-	fmt.Println("=== 自定义 API Key 验证示例 ===\n")
+	fmt.Print("=== 自定义 API Key 验证示例 ===\n\n")
 
 	// 示例 1: 使用数据库验证器
 	databaseAuthExample()
@@ -328,7 +328,7 @@ func rateLimitAuthExample() {
 }
 
 // 运行示例:
-// go run examples/custom_auth_example.go
+// go run ./examples/custom_auth_example
 //
 // 测试命令:
 // curl -H "X-API-Key: key-admin-123" http://localhost:8080/api/data

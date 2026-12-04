@@ -1,0 +1,999 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "",
+    "version": ""
+  },
+  "paths": {
+    "/api/full": {
+      "get": {
+        "tags": [
+          "ai-audit/pkg/apis/audit"
+        ],
+        "summary": "Full GET /api/full 对象存储内容;文本类直接返回原文,二进制走 base64",
+        "operationId": "Full",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Ref 对象 key",
+              "x-go-field-name": "Ref",
+              "x-tag-name": "ref"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {},
+                  "propertyNames": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "tags": [
+          "ai-audit/pkg/apis/audit"
+        ],
+        "summary": "OpenAPISpec GET /api/openapi.json 接口描述(由 tools openapi 生成到运行目录)",
+        "operationId": "OpenAPISpec",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BytesReader"
+                }
+              }
+            }
+          },
+          "499": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubComGoCourierStatuserrorStatusErr"
+                }
+              }
+            },
+            "x-status-errors": [
+              "@StatusErr[ContextCanceled][499000000][ContextCanceled]"
+            ]
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubComGoCourierStatuserrorStatusErr"
+                }
+              }
+            },
+            "x-status-errors": [
+              "@StatusErr[UnknownError][500000000][UnknownError]"
+            ]
+          }
+        }
+      }
+    },
+    "/api/overview": {
+      "get": {
+        "tags": [
+          "ai-audit/pkg/apis/audit"
+        ],
+        "summary": "Overview GET /api/overview 概览聚合",
+        "operationId": "Overview",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Date YYYY-MM-DD,缺省今天(CST)",
+              "x-go-field-name": "Date",
+              "x-tag-name": "date,omitempty"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Days 模型集合按以 Date 为锚的窗口聚合,1..31,缺省 1",
+              "default": "1",
+              "x-go-field-name": "Days",
+              "x-tag-name": "days,omitempty"
+            }
+          },
+          {
+            "name": "dim",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Dim 平台维度:all / crs / newapi",
+              "x-go-field-name": "Dim",
+              "x-tag-name": "dim,omitempty"
+            }
+          },
+          {
+            "name": "inst",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Inst 实例,如 crs-1;空为全部",
+              "x-go-field-name": "Inst",
+              "x-tag-name": "inst,omitempty"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiAuditPkgAuditviewOverviewData"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/record": {
+      "get": {
+        "tags": [
+          "ai-audit/pkg/apis/audit"
+        ],
+        "summary": "Record GET /api/record 单条详情(id + 当日定位)",
+        "operationId": "Record",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Date YYYY-MM-DD,缺省今天(CST)",
+              "x-go-field-name": "Date",
+              "x-tag-name": "date,omitempty"
+            }
+          },
+          {
+            "name": "dim",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Dim 平台维度:all / crs / newapi",
+              "x-go-field-name": "Dim",
+              "x-tag-name": "dim,omitempty"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "ID request_id",
+              "x-go-field-name": "ID",
+              "x-tag-name": "id"
+            }
+          },
+          {
+            "name": "inst",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Inst 实例,如 crs-1;空为全部",
+              "x-go-field-name": "Inst",
+              "x-tag-name": "inst,omitempty"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiAuditPkgAuditviewRecord"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/records": {
+      "get": {
+        "tags": [
+          "ai-audit/pkg/apis/audit"
+        ],
+        "summary": "Records GET /api/records 记录查询(窗口 + 筛选 + 分页)",
+        "operationId": "Records",
+        "parameters": [
+          {
+            "name": "current",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Current 页码,从 1 开始",
+              "default": "1",
+              "x-go-field-name": "Current",
+              "x-tag-name": "current,omitempty"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Date YYYY-MM-DD,缺省今天(CST)",
+              "x-go-field-name": "Date",
+              "x-tag-name": "date,omitempty"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Days 以 Date 为锚向前取的天数,1..31,缺省 7",
+              "default": "7",
+              "x-go-field-name": "Days",
+              "x-tag-name": "days,omitempty"
+            }
+          },
+          {
+            "name": "dim",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Dim 平台维度:all / crs / newapi",
+              "x-go-field-name": "Dim",
+              "x-tag-name": "dim,omitempty"
+            }
+          },
+          {
+            "name": "inst",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Inst 实例,如 crs-1;空为全部",
+              "x-go-field-name": "Inst",
+              "x-tag-name": "inst,omitempty"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Model / User / Status / Q 筛选;Status: err / cut",
+              "x-go-field-name": "Model",
+              "x-tag-name": "model,omitempty"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "description": "PageSize 每页条数;传 -1 返回全部(map 默认值会把 0 覆盖成 100,故用 -1 表示全部)",
+              "default": "100",
+              "x-go-field-name": "PageSize",
+              "x-tag-name": "pageSize,omitempty"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "x-go-field-name": "Q",
+              "x-tag-name": "q,omitempty"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "x-go-field-name": "Status",
+              "x-tag-name": "status,omitempty"
+            }
+          },
+          {
+            "name": "user",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "x-go-field-name": "User",
+              "x-tag-name": "user,omitempty"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {},
+                  "propertyNames": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions": {
+      "get": {
+        "tags": [
+          "ai-audit/pkg/apis/audit"
+        ],
+        "summary": "Sessions GET /api/sessions 会话列表(当日,维度过滤)",
+        "operationId": "Sessions",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Date YYYY-MM-DD,缺省今天(CST)",
+              "x-go-field-name": "Date",
+              "x-tag-name": "date,omitempty"
+            }
+          },
+          {
+            "name": "dim",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Dim 平台维度:all / crs / newapi",
+              "x-go-field-name": "Dim",
+              "x-tag-name": "dim,omitempty"
+            }
+          },
+          {
+            "name": "inst",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Inst 实例,如 crs-1;空为全部",
+              "x-go-field-name": "Inst",
+              "x-tag-name": "inst,omitempty"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiAuditPkgAuditviewSession"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "tags": [
+          "ai-audit/pkg/apis/audit"
+        ],
+        "summary": "Users GET /api/users 用户聚合(当日,维度过滤)",
+        "operationId": "Users",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Date YYYY-MM-DD,缺省今天(CST)",
+              "x-go-field-name": "Date",
+              "x-tag-name": "date,omitempty"
+            }
+          },
+          {
+            "name": "dim",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Dim 平台维度:all / crs / newapi",
+              "x-go-field-name": "Dim",
+              "x-tag-name": "dim,omitempty"
+            }
+          },
+          {
+            "name": "inst",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Inst 实例,如 crs-1;空为全部",
+              "x-go-field-name": "Inst",
+              "x-tag-name": "inst,omitempty"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiAuditPkgAuditviewUserAgg"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/capture": {
+      "post": {
+        "tags": [
+          "ai-audit/pkg/apis/capture"
+        ],
+        "summary": "Capture 接收 mirror 复制过来的原始请求",
+        "operationId": "Capture",
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {},
+                  "propertyNames": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "tags": [
+          "ai-audit/pkg/apis"
+        ],
+        "summary": "HealthCheck 存活探测",
+        "operationId": "HealthCheck",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AiAuditPkgAuditviewHourSlot": {
+        "type": "object",
+        "properties": {
+          "crs": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Crs",
+            "x-tag-json": "crs"
+          },
+          "hour": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Hour",
+            "x-tag-json": "hour"
+          },
+          "newapi": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Newapi",
+            "x-tag-json": "newapi"
+          }
+        },
+        "required": [
+          "hour",
+          "crs",
+          "newapi"
+        ],
+        "description": "HourSlot 趋势小时桶",
+        "x-go-vendor-type": "ai-audit/pkg/auditview.HourSlot",
+        "x-id": "AiAuditPkgAuditviewHourSlot"
+      },
+      "AiAuditPkgAuditviewNameCount": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Count",
+            "x-tag-json": "count"
+          },
+          "name": {
+            "type": "string",
+            "x-go-field-name": "Name",
+            "x-tag-json": "name,omitempty"
+          },
+          "user": {
+            "type": "string",
+            "x-go-field-name": "User",
+            "x-tag-json": "user,omitempty"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "description": "NameCount 计数条目(User 与 Name 同值,按使用场景取一)",
+        "x-go-vendor-type": "ai-audit/pkg/auditview.NameCount",
+        "x-id": "AiAuditPkgAuditviewNameCount"
+      },
+      "AiAuditPkgAuditviewOverviewData": {
+        "type": "object",
+        "properties": {
+          "calls": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Calls",
+            "x-tag-json": "calls"
+          },
+          "errs": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Errs",
+            "x-tag-json": "errs"
+          },
+          "latest": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiAuditPkgAuditviewRecord"
+            },
+            "x-go-field-name": "Latest",
+            "x-tag-json": "latest"
+          },
+          "model": {
+            "type": "string",
+            "x-go-field-name": "Model",
+            "x-tag-json": "model"
+          },
+          "modelCount": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "ModelCount",
+            "x-tag-json": "modelCount"
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Models 当天出现的全部模型(下拉选项用;Model/ModelCount 只是最忙的那个)",
+            "x-go-field-name": "Models",
+            "x-tag-json": "models"
+          },
+          "topUsers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiAuditPkgAuditviewNameCount"
+            },
+            "x-go-field-name": "TopUsers",
+            "x-tag-json": "topUsers"
+          },
+          "trend": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiAuditPkgAuditviewHourSlot"
+            },
+            "x-go-field-name": "Trend",
+            "x-tag-json": "trend"
+          },
+          "users": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Users",
+            "x-tag-json": "users"
+          }
+        },
+        "required": [
+          "calls",
+          "users",
+          "errs",
+          "model",
+          "modelCount",
+          "models",
+          "trend",
+          "topUsers",
+          "latest"
+        ],
+        "description": "OverviewData 概览聚合",
+        "x-go-vendor-type": "ai-audit/pkg/auditview.OverviewData",
+        "x-id": "AiAuditPkgAuditviewOverviewData"
+      },
+      "AiAuditPkgAuditviewRecord": {
+        "type": "object",
+        "properties": {
+          "api_format": {
+            "type": "string",
+            "x-go-field-name": "APIFormat",
+            "x-tag-json": "api_format"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {},
+              "propertyNames": {
+                "type": "string"
+              }
+            },
+            "x-go-field-name": "Attachments",
+            "x-tag-json": "attachments,omitempty"
+          },
+          "client_ip": {
+            "type": "string",
+            "x-go-field-name": "ClientIP",
+            "x-tag-json": "client_ip"
+          },
+          "endpoint": {
+            "type": "string",
+            "x-go-field-name": "Endpoint",
+            "x-tag-json": "endpoint"
+          },
+          "instance": {
+            "type": "string",
+            "x-go-field-name": "Instance",
+            "x-tag-json": "instance"
+          },
+          "key_masked": {
+            "type": "string",
+            "x-go-field-name": "KeyMasked",
+            "x-tag-json": "key_masked"
+          },
+          "key_name": {
+            "type": "string",
+            "x-go-field-name": "KeyName",
+            "x-tag-json": "key_name"
+          },
+          "model": {
+            "type": "string",
+            "x-go-field-name": "Model",
+            "x-tag-json": "model"
+          },
+          "parse_error": {
+            "type": "string",
+            "x-go-field-name": "ParseError",
+            "x-tag-json": "parse_error,omitempty"
+          },
+          "platform": {
+            "type": "string",
+            "x-go-field-name": "Platform",
+            "x-tag-json": "platform"
+          },
+          "prompt": {
+            "type": "string",
+            "x-go-field-name": "Prompt",
+            "x-tag-json": "prompt"
+          },
+          "prompt_ref": {
+            "type": "string",
+            "x-go-field-name": "PromptRef",
+            "x-tag-json": "prompt_ref"
+          },
+          "prompt_truncated": {
+            "type": "boolean",
+            "x-go-field-name": "PromptTruncated",
+            "x-tag-json": "prompt_truncated"
+          },
+          "request_id": {
+            "type": "string",
+            "x-go-field-name": "RequestID",
+            "x-tag-json": "request_id"
+          },
+          "stream": {
+            "type": "boolean",
+            "x-go-field-name": "Stream",
+            "x-tag-json": "stream"
+          },
+          "time": {
+            "type": "string",
+            "x-go-field-name": "Time",
+            "x-tag-json": "time"
+          },
+          "user": {
+            "type": "string",
+            "x-go-field-name": "User",
+            "x-tag-json": "user"
+          },
+          "user_agent": {
+            "type": "string",
+            "x-go-field-name": "UserAgent",
+            "x-tag-json": "user_agent"
+          }
+        },
+        "required": [
+          "time",
+          "request_id",
+          "platform",
+          "instance",
+          "api_format",
+          "endpoint",
+          "model",
+          "stream",
+          "user",
+          "key_name",
+          "key_masked",
+          "client_ip",
+          "user_agent",
+          "prompt",
+          "prompt_truncated",
+          "prompt_ref"
+        ],
+        "description": "Record 归一化后的审计记录(字段名与 VLogs 侧一致)",
+        "x-go-vendor-type": "ai-audit/pkg/auditview.Record",
+        "x-id": "AiAuditPkgAuditviewRecord"
+      },
+      "AiAuditPkgAuditviewSession": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Count",
+            "x-tag-json": "count"
+          },
+          "day": {
+            "type": "string",
+            "x-go-field-name": "Day",
+            "x-tag-json": "day"
+          },
+          "last": {
+            "type": "string",
+            "x-go-field-name": "Last",
+            "x-tag-json": "last"
+          },
+          "user": {
+            "type": "string",
+            "x-go-field-name": "User",
+            "x-tag-json": "user"
+          }
+        },
+        "required": [
+          "user",
+          "day",
+          "last",
+          "count"
+        ],
+        "description": "Session 会话(人@CST日)",
+        "x-go-vendor-type": "ai-audit/pkg/auditview.Session",
+        "x-id": "AiAuditPkgAuditviewSession"
+      },
+      "AiAuditPkgAuditviewUserAgg": {
+        "type": "object",
+        "properties": {
+          "calls": {
+            "type": "integer",
+            "format": "int32",
+            "x-go-field-name": "Calls",
+            "x-tag-json": "calls"
+          },
+          "inst": {
+            "type": "string",
+            "x-go-field-name": "Inst",
+            "x-tag-json": "inst"
+          },
+          "key": {
+            "type": "string",
+            "description": "Key 该用户在 new-api 下的令牌名(去重、逗号分隔);CRS 无此概念,恒为空",
+            "x-go-field-name": "Key",
+            "x-tag-json": "key"
+          },
+          "last": {
+            "type": "string",
+            "x-go-field-name": "Last",
+            "x-tag-json": "last"
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiAuditPkgAuditviewNameCount"
+            },
+            "x-go-field-name": "Models",
+            "x-tag-json": "models"
+          },
+          "user": {
+            "type": "string",
+            "x-go-field-name": "User",
+            "x-tag-json": "user"
+          }
+        },
+        "required": [
+          "user",
+          "key",
+          "inst",
+          "calls",
+          "models",
+          "last"
+        ],
+        "description": "UserAgg 用户聚合",
+        "x-go-vendor-type": "ai-audit/pkg/auditview.UserAgg",
+        "x-id": "AiAuditPkgAuditviewUserAgg"
+      },
+      "BytesReader": {
+        "type": "object",
+        "description": "A Reader implements the io.Reader, io.ReaderAt, io.WriterTo, io.Seeker,\nio.ByteScanner, and io.RuneScanner interfaces by reading from\na byte slice.\nUnlike a [Buffer], a Reader is read-only and supports seeking.\nThe zero value for Reader operates like a Reader of an empty slice.",
+        "x-go-vendor-type": "bytes.Reader",
+        "x-id": "BytesReader"
+      },
+      "GithubComGoCourierStatuserrorErrorField": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "field path\nprop.slice[2].a",
+            "x-go-field-name": "Field",
+            "x-tag-json": "field",
+            "x-tag-xml": "field"
+          },
+          "in": {
+            "type": "string",
+            "description": "location\neq. body, query, header, path, formData",
+            "x-go-field-name": "In",
+            "x-tag-json": "in",
+            "x-tag-xml": "in"
+          },
+          "msg": {
+            "type": "string",
+            "description": "msg",
+            "x-go-field-name": "Msg",
+            "x-tag-json": "msg",
+            "x-tag-xml": "msg"
+          }
+        },
+        "required": [
+          "field",
+          "msg",
+          "in"
+        ],
+        "x-go-vendor-type": "github.com/go-courier/statuserror.ErrorField",
+        "x-id": "GithubComGoCourierStatuserrorErrorField"
+      },
+      "GithubComGoCourierStatuserrorErrorFields": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GithubComGoCourierStatuserrorErrorField"
+        },
+        "x-go-vendor-type": "github.com/go-courier/statuserror.ErrorFields",
+        "x-id": "GithubComGoCourierStatuserrorErrorFields"
+      },
+      "GithubComGoCourierStatuserrorStatusErr": {
+        "type": "object",
+        "properties": {
+          "canBeTalkError": {
+            "type": "boolean",
+            "description": "can be task error\nfor client to should error msg to end user",
+            "x-go-field-name": "CanBeTalkError",
+            "x-tag-json": "canBeTalkError",
+            "x-tag-xml": "canBeTalkError"
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "http code",
+            "x-go-field-name": "Code",
+            "x-tag-json": "code",
+            "x-tag-xml": "code"
+          },
+          "desc": {
+            "type": "string",
+            "description": "desc of err",
+            "x-go-field-name": "Desc",
+            "x-tag-json": "desc",
+            "x-tag-xml": "desc"
+          },
+          "errorFields": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GithubComGoCourierStatuserrorErrorFields"
+              },
+              {
+                "description": "error in where fields",
+                "x-go-field-name": "ErrorFields",
+                "x-tag-json": "errorFields",
+                "x-tag-xml": "errorFields"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "request ID or other request context",
+            "x-go-field-name": "ID",
+            "x-tag-json": "id",
+            "x-tag-xml": "id"
+          },
+          "key": {
+            "type": "string",
+            "description": "key of err",
+            "x-go-field-name": "Key",
+            "x-tag-json": "key",
+            "x-tag-xml": "key"
+          },
+          "msg": {
+            "type": "string",
+            "description": "msg of err",
+            "x-go-field-name": "Msg",
+            "x-tag-json": "msg",
+            "x-tag-xml": "msg"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "error tracing",
+            "x-go-field-name": "Sources",
+            "x-tag-json": "sources",
+            "x-tag-xml": "sources"
+          }
+        },
+        "required": [
+          "key",
+          "code",
+          "msg",
+          "desc",
+          "canBeTalkError",
+          "id",
+          "sources",
+          "errorFields"
+        ],
+        "x-go-vendor-type": "github.com/go-courier/statuserror.StatusErr",
+        "x-id": "GithubComGoCourierStatuserrorStatusErr"
+      }
+    }
+  }
+}

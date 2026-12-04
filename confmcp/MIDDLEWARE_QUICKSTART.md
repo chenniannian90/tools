@@ -125,14 +125,14 @@ go test -v -run TestAPIKeyAuthWithValidator
 - `middleware.go` - 中间件实现
 - `middleware_test.go` - 测试用例
 - `middleware.md` - 完整文档
-- `examples/middleware_example.go` - 基础示例
-- `examples/custom_auth_example.go` - 自定义验证器示例
+- `examples/middleware_example/` - 基础示例
+- `examples/custom_auth_example/` - 自定义验证器示例
 
 ## 快速测试
 
 ```bash
 # 终端 1: 启动服务
-go run examples/middleware_example.go
+go run ./examples/middleware_example
 
 # 终端 2: 测试请求
 curl -H "X-API-Key: secret-key-1" http://localhost:8080/api/data

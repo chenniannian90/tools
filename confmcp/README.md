@@ -333,7 +333,7 @@ OptionalAPIKey(config APIKeyConfig) func(http.Handler) http.Handler
 **查看详细文档：**
 - [middleware.md](middleware.md) - 完整的中间件文档
 - [MIDDLEWARE_QUICKSTART.md](MIDDLEWARE_QUICKSTART.md) - 快速开始指南
-- [examples/custom_auth_example.go](examples/custom_auth_example.go) - 5种自定义验证器示例
+- [examples/custom_auth_example](examples/custom_auth_example/main.go) - 5种自定义验证器示例
 
 ### 使用 Serve 方法（最简洁）
 
@@ -513,7 +513,7 @@ confmcp/
 ├── retry.go            # 重试逻辑
 ├── go.mod              # Go 模块定义
 ├── README.md           # 本文件
-└── examples/           # 示例代码
+└── examples/           # 示例代码,每个示例一个目录
     ├── serve_example.go       # HTTP 服务器示例
     ├── calculator_server.go   # 计算器工具示例
     ├── simple_echo_server.go  # Echo 服务器示例

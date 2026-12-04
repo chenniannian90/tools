@@ -277,7 +277,7 @@ func main() {
 
 ```bash
 # 启动服务
-go run examples/auth_example.go
+go run ./examples/auth_example
 
 # 测试 API Key 认证
 curl -H "X-API-Key: key-1" http://localhost:3001/mcp
@@ -301,4 +301,4 @@ curl -H "X-API-Key: user-123" http://localhost:3003/mcp
 
 - [confmcp 中间件文档](../confmcp/middleware.md) - 底层中间件实现
 - [README.md](README.md) - 项目说明
-- [示例代码](examples/auth_example.go) - 完整示例代码
+- [示例代码](examples/auth_example/main.go) - 完整示例代码

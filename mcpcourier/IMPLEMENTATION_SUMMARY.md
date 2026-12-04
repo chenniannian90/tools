@@ -42,7 +42,7 @@ Task.Run() 方法会：
 - TestCombinedOptions
 - TestNewTaskDefaults
 
-### 5. 示例代码（examples/auth_example.go）
+### 5. 示例代码（examples/auth_example/main.go）
 
 提供了 5 个完整示例：
 1. 简单列表验证
@@ -147,7 +147,7 @@ WithAPIKeyValidator(func(apiKey string) (bool, error) {
 
 ### 新增文件
 - `option_test.go` - 选项测试
-- `examples/auth_example.go` - 认证示例
+- `examples/auth_example/main.go` - 认证示例
 - `AUTH_OPTIONS.md` - 详细文档
 - `IMPLEMENTATION_SUMMARY.md` - 本文件
 
