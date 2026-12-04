@@ -1,69 +1,70 @@
 package githooks
 
 import (
+	"bytes"
 	"fmt"
-	"io/ioutil"
 	"os"
-	"path"
 	"path/filepath"
 	"strings"
 )
 
-func resolveGitRoot(path string) string {
-	f, err := os.Lstat(filepath.Join(path, ".git"))
+// resolveGitRootOrEmpty 向上找含 .git 目录的仓库根;找不到返回空串
+func resolveGitRootOrEmpty(dir string) string {
+	dir, _ = filepath.Abs(dir)
+	for {
+		if st, err := os.Stat(filepath.Join(dir, ".git")); err == nil && st.IsDir() {
+			return dir
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			return ""
+		}
+		dir = parent
+	}
+}
+
+// Hooks 安装的钩子:只装实现了检查的两个
+var Hooks = []string{"pre-commit", "commit-msg"}
+
+const marker = "# installed by `tools hook init`"
+
+func hookScript(name string) []byte {
+	return []byte("#!/bin/sh\n" + marker + "\nexec tools hook run " + name + " \"$@\"\n")
+}
+
+// Init 给当前目录所在的仓库安装钩子
+func Init() error {
+	cwd, err := os.Getwd()
 	if err != nil {
-		if os.IsNotExist(err) {
-			return resolveGitRoot(filepath.Join(path, ".."))
-		}
-		panic(err)
+		return err
 	}
-	if !f.IsDir() {
-		panic(fmt.Errorf(".git must be a directory"))
+	root := resolveGitRootOrEmpty(cwd)
+	if root == "" {
+		return fmt.Errorf("%s 不在 git 仓库里", cwd)
 	}
-	return path
+	return InitAt(root)
 }
 
-var hooks = map[string][]byte{
-	"pre-commit": []byte(`#!/bin/sh
-
-git add $(tools fmt)
-git config --get user.email | tools hook check-email
-`),
-	"commit-msg": []byte(`#!/bin/sh
-
-tools hook run $(basename "$0")
-`),
-}
-
-func getGithooks(root string) ([]string, error) {
-	githooks := make([]string, 0)
-
-	files, err := ioutil.ReadDir(path.Join(root, ".git/hooks"))
-	if err != nil {
-		return nil, err
+// InitAt 给 root 仓库安装钩子;已有的非 tools 钩子不覆盖,报错让用户自己处理
+func InitAt(root string) error {
+	dir := filepath.Join(root, ".git", "hooks")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
 	}
-
-	for _, f := range files {
-		if f.IsDir() {
-			continue
-		}
-
-		if filepath.Ext(f.Name()) == ".sample" {
-			githooks = append(githooks, strings.Split(f.Name(), ".")[0])
+	var foreign []string
+	for _, name := range Hooks {
+		p := filepath.Join(dir, name)
+		if b, err := os.ReadFile(p); err == nil && !bytes.Contains(b, []byte(marker)) {
+			foreign = append(foreign, name)
 		}
 	}
-
-	return githooks, nil
-}
-
-func Init() {
-	cwd, _ := os.Getwd()
-	root := resolveGitRoot(cwd)
-	githooks, _ := getGithooks(root)
-
-	for _, githook := range githooks {
-		ioutil.WriteFile(path.Join(root, ".git/hooks", githook), []byte(`#!/bin/sh
-tools hook run $(basename "$0")
-`), os.ModePerm)
+	if len(foreign) > 0 {
+		return fmt.Errorf("这些钩子已存在且不是 tools 安装的,没有覆盖:%s(在 %s)", strings.Join(foreign, ", "), dir)
 	}
+	for _, name := range Hooks {
+		if err := os.WriteFile(filepath.Join(dir, name), hookScript(name), 0o755); err != nil {
+			return err
+		}
+	}
+	return nil
 }

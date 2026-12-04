@@ -3,7 +3,6 @@ module github.com/chenniannian90/tools/cmd
 go 1.19
 
 require (
-	github.com/davecgh/go-spew v1.1.1
 	github.com/fatih/color v1.15.0
 	github.com/go-courier/codegen v1.1.2
 	github.com/go-courier/enumeration v1.3.1
