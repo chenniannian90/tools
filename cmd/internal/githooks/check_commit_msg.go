@@ -2,98 +2,36 @@ package githooks
 
 import (
 	"fmt"
-	"regexp"
 	"strings"
 )
 
-// https://www.conventionalcommits.org/en/v1.0.0-beta.2/
-var (
-	reHeader    = regexp.MustCompile("^(?P<type>\\w+)(\\((?P<scope>\\w+)\\))?:( +)?(\\[(?P<rel>.+)\\])?(?P<header>.+)")
-	reHeaderRel = regexp.MustCompile("([A-Z]+)-([0-9]+)")
+// git 自动生成的提交信息,直接放行
+var autoPrefixes = []string{"Merge ", "Revert ", "fixup! ", "squash! ", "amend! "}
 
-	types = []string{
-		"build",
-		"chore",
-		"ci",
-		"docs",
-		"feat",
-		"fix",
-		"perf",
-		"refactor",
-		"revert",
-		"style",
-		"test",
+// CheckCommitMsg 只拦明显不合格的提交信息,不强制哪种风格:
+// 首行为空、首行只有一个词、首行以 WIP 开头。以 # 开头的行是 git 的注释,不算正文。
+func CheckCommitMsg(commitMsg string) error {
+	header := ""
+	for _, line := range strings.Split(commitMsg, "\n") {
+		if strings.HasPrefix(line, "#") {
+			continue
+		}
+		header = strings.TrimSpace(line)
+		break
 	}
-)
-
-func validateType(tpe string) error {
-	for _, t := range types {
-		if tpe == t {
+	if header == "" {
+		return fmt.Errorf("提交信息首行为空")
+	}
+	for _, p := range autoPrefixes {
+		if strings.HasPrefix(header, p) {
 			return nil
 		}
 	}
-	return fmt.Errorf("invalid type `%s`, type should be one of %v", tpe, types)
-}
-
-func validateRel(rel string) error {
-	if reHeaderRel.MatchString(rel) {
-		return nil
+	if strings.HasPrefix(strings.ToUpper(header), "WIP") {
+		return fmt.Errorf("提交信息以 WIP 开头,未完成的改动请不要提交: %q", header)
 	}
-	return fmt.Errorf("invalid rel")
-}
-
-type CommitHeader struct {
-	Type   string
-	Scope  string
-	Rel    string
-	Header string
-}
-
-func parseCommitHeader(commitHeader string) (*CommitHeader, error) {
-	if !reHeader.MatchString(commitHeader) {
-		return nil, fmt.Errorf("invalid header format `%s`, should be %s", commitHeader, reHeader.String())
+	if len(strings.Fields(header)) < 2 && len([]rune(header)) < 8 {
+		return fmt.Errorf("提交信息首行太短,请写清楚改了什么: %q", header)
 	}
-
-	groupNames := reHeader.SubexpNames()
-
-	ch := &CommitHeader{}
-
-	for _, match := range reHeader.FindAllStringSubmatch(commitHeader, -1) {
-		for groupIdx, value := range match {
-			name := groupNames[groupIdx]
-			switch name {
-			case "type":
-				ch.Type = strings.TrimSpace(value)
-			case "scope":
-				ch.Scope = strings.TrimSpace(value)
-			case "rel":
-				ch.Rel = strings.TrimSpace(value)
-			case "header":
-				ch.Header = strings.TrimSpace(value)
-			}
-		}
-	}
-
-	return ch, nil
-}
-
-func CheckCommitMsg(commitMsg string) error {
-	commitHeader := strings.Split(commitMsg, "\n")[0]
-
-	ch, err := parseCommitHeader(commitHeader)
-	if err != nil {
-		return err
-	}
-
-	if err := validateType(ch.Type); err != nil {
-		return err
-	}
-
-	if ch.Rel != "" {
-		if err := validateRel(ch.Rel); err != nil {
-			return err
-		}
-	}
-
 	return nil
 }
